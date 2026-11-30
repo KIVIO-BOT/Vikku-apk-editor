@@ -1,4 +1,5 @@
-name: Build APK
+
+name: Build Vikku APK Editor
 
 on:
   workflow_dispatch:
@@ -12,41 +13,60 @@ permissions:
 
 jobs:
   build:
+    name: Compile Android APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout project
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Java
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager "platforms;android-36.1" "build-tools;36.0.0"
+          yes | sdkmanager --licenses
+
+      - name: Set up Gradle 9.3.1
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.3.1'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Restore debug signing key
+        uses: actions/cache@v4
+        with:
+          path: debug.keystore
+          key: vikku-apk-editor-debug-key-v1
 
-      - name: Install Android SDK
+      - name: Create debug signing key if missing
         run: |
-          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
 
-      - name: Prepare debug signing
-        run: |
-          sed -i '/signingConfig = signingConfigs.getByName("debugConfig")/d' app/build.gradle.kts
-
-      - name: Build APK
-        run: gradle --no-daemon --stacktrace assembleDebug
+      - name: Build Debug APK
+        run: gradle --no-daemon :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: APK-Studio-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: Vikku-APK-Editor
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
+          

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer hexagonal APK package container (within 66dp safe zone: x 24..84, y 21..87) -->
+    <path
+        android:pathData="M54,23 L80,38 L80,70 L54,85 L28,70 L28,38 Z"
+        android:fillColor="#1E242B"
+        android:strokeColor="#A3E635"
+        android:strokeWidth="3.2"
+        android:strokeLineJoin="round" />
+
+    <!-- Isometric package top fold accent -->
+    <path
+        android:pathData="M29.5,39 L54,53 L78.5,39"
+        android:fillColor="#00000000"
+        android:strokeColor="#3A434E"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round" />
+
+    <!-- Android dome silhouette at upper center -->
+    <path
+        android:pathData="M43.5,45.5 C43.5,39.7 48.2,35.5 54,35.5 C59.8,35.5 64.5,39.7 64.5,45.5 Z"
+        android:fillColor="#A3E635" />
+    <!-- Android antennae -->
+    <path
+        android:pathData="M47.5,36.8 L44.8,32.2 M60.5,36.8 L63.2,32.2"
+        android:strokeColor="#A3E635"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round" />
+    <!-- Eyes cut out in dark slate -->
+    <path
+        android:pathData="M49.5,41.8 A1.3,1.3 0 1,1 49.5,41.79 Z M58.5,41.8 A1.3,1.3 0 1,1 58.5,41.79 Z"
+        android:fillColor="#1E242B" />
+
+    <!-- Code angle brackets < /> at lower center -->
+    <path
+        android:pathData="M45,56 L38.5,62 L45,68"
+        android:fillColor="#00000000"
+        android:strokeColor="#F4F5F7"
+        android:strokeWidth="3.0"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M63,56 L69.5,62 L63,68"
+        android:fillColor="#00000000"
+        android:strokeColor="#F4F5F7"
+        android:strokeWidth="3.0"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M56.5,54.5 L51.5,69.5"
+        android:fillColor="#00000000"
+        android:strokeColor="#A3E635"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round" />
+</vector>

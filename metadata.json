@@ -1,0 +1,6 @@
+{
+  "name": "APK Studio",
+  "description": "Professional Android APK editor, binary XML/resource inspector, Smali & code editor, project builder, and APK signer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
